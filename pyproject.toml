@@ -1,0 +1,44 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "teamaivectormemory"
+version = "0.1.1"
+description = "团队级 AI 记忆中枢 — 多人协作知识共享、用户隔离、跨会话持久记忆 MCP Server"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "Apache-2.0"
+authors = [{ name = "TeamAIVectorMemory Contributors" }]
+keywords = ["mcp", "memory", "ai", "llm", "sqlite", "embedding"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: Apache Software License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Software Development :: Libraries",
+]
+dependencies = [
+    "sqlite-vec>=0.1.0",
+    "onnxruntime>=1.16",
+    "tokenizers>=0.15",
+    "huggingface-hub>=0.20",
+    "numpy>=1.24",
+    "jieba>=0.42",
+]
+
+[project.scripts]
+team-run = "teamaivectormemory.__main__:main"
+
+[project.urls]
+Homepage = "https://github.com/cmsyt/teamaivectormemory"
+Repository = "https://github.com/cmsyt/teamaivectormemory"
+
+[tool.hatch.build.targets.wheel]
+packages = ["teamaivectormemory"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
